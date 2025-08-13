@@ -1,0 +1,84 @@
+{
+  "name": "gmail's message send",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "form glag",
+        "formDescription": "form that provide information to send it to other people",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "mail",
+              "fieldType": "email",
+              "placeholder": "saisie l'url de la conversation",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Le message",
+              "placeholder": "message a transfere",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dc38dd55-8024-4530-8934-879a1e9f9797",
+      "name": "On form submission",
+      "webhookId": "dbc020b6-8db9-41b1-90a9-0764d2c20eb6"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.mail }}",
+        "subject": "={{ $json['Le message'] }}",
+        "message": "Hello",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "975935a3-937d-4c17-9493-579b0a91b579",
+      "name": "Send a message",
+      "webhookId": "c28ef506-b39e-4c54-80b4-bf19ff2f5f01",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "NLxlXt8quQSwTERZ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8eeba707-f3e5-4b91-a65c-dc55e6c4d0a7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d9c1ec33eca24d6f84c40bc5b5af8a2c3b2d8568ae732f9d7d0f789bcf5d9125"
+  },
+  "id": "3dDTWNJ8Hp7NZFiz",
+  "tags": []
+}
